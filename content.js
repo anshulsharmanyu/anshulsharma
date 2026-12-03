@@ -25,7 +25,7 @@ window.SITE = {
   // Get a key at https://web3forms.com (enter the email that should receive messages),
   // then paste it below. The key is safe to be public and does not reveal your email.
   contact: {
-    web3formsKey: "",
+    web3formsKey: "2bd65324-eadf-4d5d-930b-9d1ceec47e90",
     subject: "New message from your portfolio site",
   },
   links: [
