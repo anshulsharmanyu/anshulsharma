@@ -34,16 +34,16 @@ Optional fields: `description` (a sentence under the title) and `tag` (a small l
 | `about`    | intro text, headline stats, skill groups |
 | `timeline` | jobs, degrees (title, org, dates, bullet points) |
 | `list`     | papers, articles, talks, awards, memberships — anything with an optional link |
-| `cards`    | events as cards with auto-totalled stats (used for Hackathon Judging) |
+| `cards`    | events as cards with auto-totalled stats (used for Judging & Mentorship) |
 
-**Hackathon judging entry** (in the `judging` tab):
+**Hackathon judging entry** (in the `judging` tab ("Judging & Mentorship")):
 
 ```js
 { event: "Event name", year: "2026", organizer: "Organizer", role: "Judge", location: "New York, NY",
   teams: 40, tracks: ["AI / ML", "Healthcare"], note: "Judged the AI track finals.", url: "https://…" },
 ```
 
-The counters above the cards (events judged, total teams, years active) update automatically. The Community tab appears as soon as it has at least one entry.
+The counters above the cards (events judged, total teams, years active) update automatically. The Judging & Mentorship tab appears as soon as it has at least one entry.
 
 Tabs with no items are hidden automatically. The **Articles** and **Memberships** tabs are already set up with commented examples. Fill them in and they appear.
 

@@ -177,7 +177,7 @@
       if (items.some(function (i) { return i.example; })) {
         h += '<p class="note">Example cards: replace them with your real events in <code>content.js</code>.</p>';
       }
-      h += '<div class="stats small">' + summary.map(function (s) {
+      if (items.length > 1) h += '<div class="stats small">' + summary.map(function (s) {
         return '<div class="stat rv"><span class="v" data-count="' + esc(s.v) + '">' + esc(s.v) + '</span><span class="l">' + esc(s.l) + "</span></div>";
       }).join("") + "</div>";
       h += '<ul class="cards">' + items.map(function (i) {

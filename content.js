@@ -7,7 +7,7 @@
         "about"    → intro text + highlights + skills
         "timeline" → roles / degrees with dates and bullet points
         "list"     → papers, articles, talks, awards… (each item can have a link)
-        "cards"    → events shown as cards with stats (used for hackathon judging)
+        "cards"    → events shown as cards with stats (used for Judging & Mentorship)
    • Tabs whose `items` list is empty are hidden automatically,
      so you can prepare a tab now and it appears once you add an entry.
    • Links: put the full URL (https://…) in `url`. Leave "" if none.
@@ -148,10 +148,10 @@ window.SITE = {
           meta: "Poster · ISCTM 2026 Autumn Conference",
           date: "2026",
           tag: "Co-author",
-          url: "", // link to the poster / abstract (makes the title clickable)
+          url: "https://isctm.org/posters/video-vs-audio-based-panss-independent-review-a-comparison-of-score-discrepancy-rates-in-2-large-acute-schizophrenia-clinical-trials/",
           links: [
+            { label: "View poster on ISCTM", url: "https://isctm.org/posters/video-vs-audio-based-panss-independent-review-a-comparison-of-score-discrepancy-rates-in-2-large-acute-schizophrenia-clinical-trials/" },
             { label: "ISCTM conference", url: "https://isctm.org" },
-            // { label: "Poster PDF", url: "https://…" },
           ],
         },
         {
@@ -178,20 +178,30 @@ window.SITE = {
       ],
     },
 
-    /* --------------------------------------------------- HACKATHON JUDGING
+    /* ------------------------------------------- JUDGING & MENTORSHIP
        type "cards": each entry becomes a card. Fields:
          event, year, organizer, role, url, location,
          teams (number of teams/projects judged — totals are shown automatically),
-         tracks (list of tracks you judged), note (one line)
-       Uncomment and edit the example lines below (remove the leading //). */
+         tracks (list of tracks or criteria), note (one line), links (extra buttons) */
     {
-      id: "community",
-      label: "Community",
+      id: "judging",
+      label: "Judging & Mentorship",
       type: "cards",
-      blurb: "Giving back to the builder community — judging hackathons and reviewing projects on technical depth, real-world impact and how well the idea ships.",
+      blurb: "Judging hackathons and mentoring builders, reviewing projects on technical depth, real-world impact and how well the idea ships.",
       items: [
-        // { event: "Example Hackathon", year: "2026", organizer: "Organizer name", role: "Judge", location: "New York, NY", teams: 40, tracks: ["AI / ML", "Healthcare"], note: "Replace with your real events in content.js.", url: "", links: [{ label: "Event page", url: "" }, { label: "Winning projects", url: "" }] },
-        // { event: "Example AI Challenge", year: "2025", organizer: "University / company", role: "Lead Judge", location: "Virtual", teams: 25, tracks: ["Generative AI"], note: "", url: "" },
+        {
+          event: "Build Your First AI App",
+          year: "2026",
+          organizer: "Yasir Insights on Devpost",
+          role: "Judge",
+          location: "Online",
+          note: "A beginner-friendly, 30-day online hackathon with 945 participants building chatbots, study and document assistants, and productivity apps.",
+          tracks: ["Creativity", "Implementation", "Real-world impact", "Presentation"],
+          url: "https://build-your-first-ai-app.devpost.com/",
+          links: [{ label: "Hackathon page", url: "https://build-your-first-ai-app.devpost.com/" }],
+        },
+        // { event: "Event name", year: "2026", organizer: "Organizer", role: "Mentor", location: "City or Online",
+        //   teams: 20, tracks: ["AI / ML"], note: "One line about it.", url: "https://…" },
       ],
     },
 
@@ -213,9 +223,31 @@ window.SITE = {
       type: "list",
       items: [
         { title: "Multiple peer recognitions for above-and-beyond delivery", meta: "Clario", date: "2025", url: "" },
-        { title: "1st Place — NYU IT sponsor challenge", meta: "NYU Hackathon", date: "2019", url: "" },
-        { title: "1st Place — IBM sponsor challenge", meta: "Boston University Hackathon", date: "2018", url: "" },
-        { title: "Merit scholarship for M.S. in Computer Science", meta: "New York University", date: "2017", url: "" },
+        {
+          title: "Winner, Best NYU API hack (NYU API / MuleSoft) — Day2Day",
+          meta: "HackNYU 2019",
+          date: "2019",
+          description: "A web app that helps NYU students plan their days around campus events that don't clash with their classes.",
+          url: "https://devpost.com/software/engageme",
+          links: [{ label: "View project on Devpost", url: "https://devpost.com/software/engageme" }],
+        },
+        {
+          title: "Winner, IBM Best Use of IBM Cloud — moodSwinger",
+          meta: "BostonHacks Fall 2018 · Boston University",
+          date: "2018",
+          description: "A home-automation app that reads mood from a photo and plays a calming Spotify playlist on a Bose SoundTouch speaker.",
+          url: "https://devpost.com/software/moodswinger",
+          links: [{ label: "View project on Devpost", url: "https://devpost.com/software/moodswinger" }],
+        },
+        {
+          title: "Winner, Best Domain Name (Domain.com) — YummyTumy",
+          meta: "hackNY Fall 2018",
+          date: "2018",
+          description: "A mobile app that recognises a photographed dish, then suggests nearby restaurants and ways to cook it at home.",
+          url: "https://devpost.com/software/yummytumy",
+          links: [{ label: "View project on Devpost", url: "https://devpost.com/software/yummytumy" }],
+        },
+        { title: "Merit scholarship for M.S. in Computer Science", meta: "New York University", date: "2017", url: "", links: [{ label: "NYU Computer Science", url: "https://cs.nyu.edu" }] },
       ],
     },
   ],
