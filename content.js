@@ -21,7 +21,13 @@ window.SITE = {
   title: "AI/ML Engineer · GenAI, LLM Evaluation & Knowledge Systems",
   location: "New York Metro Area",
   now: "Senior Manager, Knowledge Systems at Bristol Myers Squibb",
-  email: "anshul.sharma@nyu.edu",
+  // Contact form: messages are emailed to you via Web3Forms (free, 250/month).
+  // Get a key at https://web3forms.com (enter the email that should receive messages),
+  // then paste it below. The key is safe to be public and does not reveal your email.
+  contact: {
+    web3formsKey: "",
+    subject: "New message from your portfolio site",
+  },
   links: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/sharma-anshul" },
     // { label: "GitHub", url: "https://github.com/your-username" },

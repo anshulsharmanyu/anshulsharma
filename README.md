@@ -11,6 +11,15 @@ assets/fonts/       bundled fonts (no external requests)
 .nojekyll           tells GitHub Pages to serve files as-is
 ```
 
+## Contact form (one-time setup, free)
+
+The **Get in touch** button opens a form that emails messages to you through [Web3Forms](https://web3forms.com) (free: 250 messages/month). Your email address never appears on the site.
+
+1. Go to https://web3forms.com, enter the email that should receive messages, and submit. Your access key arrives by email.
+2. Paste the key into `content.js` → `contact.web3formsKey: "…"` and commit.
+
+The key is designed to be public, so it's fine in the repo. Until a key is added, the form says it isn't connected yet.
+
 ## Preview locally
 
 Just double-click `index.html`, or run `python3 -m http.server` in this folder and open http://localhost:8000.

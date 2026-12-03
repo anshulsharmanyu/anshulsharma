@@ -212,3 +212,49 @@ a.c-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .c-tl { text-decoration: none; }
 .c-tl:hover { text-decoration: underline; text-decoration-color: var(--mint); text-decoration-thickness: 3px; }
 .card .pills { margin-top: 10px; }
+
+/* ===================== Contact ===================== */
+.cta {
+  font: 600 14.5px/1 var(--sans); cursor: pointer; min-height: 44px; padding: 12px 20px;
+  border-radius: 999px; border: 1.5px solid var(--field-ink); background: var(--field-ink); color: var(--field);
+  display: inline-flex; align-items: center; gap: 8px; transition: transform .2s, box-shadow .2s, background .2s;
+}
+.cta:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -12px rgba(0,0,0,.5); }
+.cta:focus-visible { outline: 2px solid var(--field-ink); outline-offset: 3px; }
+.cta:disabled { opacity: .6; cursor: progress; transform: none; }
+.hero .cta { pointer-events: auto; }
+
+dialog.ct-dialog {
+  width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto;
+  padding: 28px; border: 1px solid var(--line); border-radius: 18px;
+  background: var(--bg); color: var(--ink); box-shadow: 0 30px 80px -30px rgba(0,0,0,.45);
+}
+dialog.ct-dialog[open] { animation: pop .25s cubic-bezier(.2,.8,.2,1); }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+dialog.ct-dialog::backdrop { background: rgba(11,11,11,.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.ct-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ct-head h2 { font: 700 28px/1.1 var(--display); letter-spacing: -.02em; margin: 0; }
+.ct-x { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--chip); color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; }
+.ct-x:hover { background: var(--line); }
+.ct-x:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ct-sub { color: var(--muted); margin: 8px 0 20px; font-size: 15px; }
+.fld { display: block; margin-bottom: 14px; }
+.fld span { display: block; font: 600 14px/1.2 var(--sans); margin-bottom: 6px; }
+.fld input, .fld textarea {
+  width: 100%; font: 400 16px/1.45 var(--sans); color: var(--ink); background: var(--card);
+  border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 13px; transition: border-color .2s, box-shadow .2s;
+}
+.fld textarea { resize: vertical; min-height: 130px; }
+.fld input:focus, .fld textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--mint) 60%, transparent); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ct-err { margin: 0 0 12px; padding: 10px 12px; border-radius: 8px; font-size: 14.5px; background: light-dark(#fde8e6, #3a1714); color: light-dark(#8a1c12, #ffb4aa); }
+.ct-warn { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); border-left: 3px solid var(--mint); padding-left: 10px; }
+.ct-warn code { font-size: 12.5px; background: var(--chip); padding: 1px 5px; border-radius: 4px; }
+.ct-actions { display: flex; justify-content: flex-end; margin-top: 6px; }
+dialog.ct-dialog .cta { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+dialog.ct-dialog .cta.ghost { background: transparent; color: var(--ink); }
+.ct-done { text-align: center; padding: 18px 0 6px; }
+.ct-tick { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; background: var(--mint); color: #0b0b0b; display: grid; place-items: center; font: 700 30px/1 var(--display); }
+.ct-done h3 { font: 700 22px/1.2 var(--display); margin: 0 0 6px; }
+.ct-done p { color: var(--muted); margin: 0 0 20px; }
+@media (max-width: 640px) { dialog.ct-dialog { padding: 22px 20px; } }

@@ -23,7 +23,7 @@
   /* =================== Hero =================== */
   var initials = S.name.split(/\s+/).map(function (w) { return w[0]; }).join("");
   var contact = [];
-  if (S.email) contact.push('<a href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a>");
+  if (S.contact) contact.push('<button type="button" class="cta" data-open-contact>Get in touch</button>');
   (S.links || []).forEach(function (l) { contact.push(link(l.url, esc(l.label) + ARROW)); });
   if (S.resumeUrl) contact.push(link(S.resumeUrl, "Résumé" + ARROW));
   $("hero").innerHTML =
@@ -294,6 +294,82 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInk);
   show(location.hash.slice(1), false);
 
-  $("foot").innerHTML = "<span>© " + new Date().getFullYear() + " " + esc(S.name) + "</span>" +
-    (S.email ? '<a href="mailto:' + esc(S.email) + '">Get in touch</a>' : "");
+  $("foot").innerHTML = "<span>© " + new Date().getFullYear() + " " + esc(S.name) + "</span>";
+
+  /* =================== Contact form (dialog) =================== */
+  (function contactForm() {
+    var C = S.contact;
+    if (!C) return;
+    var key = (C.web3formsKey || "").trim();
+    var dlg = document.createElement("dialog");
+    dlg.className = "ct-dialog";
+    dlg.setAttribute("aria-labelledby", "ct-title");
+    dlg.innerHTML =
+      '<div class="ct-head"><h2 id="ct-title">Get in touch</h2>' +
+      '<button type="button" class="ct-x" aria-label="Close">×</button></div>' +
+      '<form id="ct-form" novalidate>' +
+      '<p class="ct-sub">Send a note about a role, a collaboration, judging or anything else. I usually reply within a few days.</p>' +
+      '<label class="fld"><span>Name</span><input name="name" autocomplete="name" required maxlength="100"></label>' +
+      '<label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>' +
+      '<label class="fld"><span>Message</span><textarea name="message" rows="6" required maxlength="5000"></textarea></label>' +
+      '<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<p class="ct-err" id="ct-err" role="alert" hidden></p>' +
+      (key ? "" : '<p class="ct-warn">The form isn\'t connected yet. Add your Web3Forms key in <code>content.js</code> to start receiving messages.</p>') +
+      '<div class="ct-actions"><button type="submit" class="cta" id="ct-send">Send message</button></div>' +
+      "</form>" +
+      '<div class="ct-done" id="ct-done" hidden><div class="ct-tick" aria-hidden="true">✓</div>' +
+      '<h3 id="ct-done-h">Message sent</h3><p>I\'ll read it and get back to you soon.</p>' +
+      '<button type="button" class="cta ghost" data-close>Close</button></div>';
+    document.body.appendChild(dlg);
+    var form = dlg.querySelector("#ct-form"), err = dlg.querySelector("#ct-err"), send = dlg.querySelector("#ct-send"), done = dlg.querySelector("#ct-done");
+
+    function open() {
+      if (!done.hidden) { done.hidden = true; form.hidden = false; form.reset(); }
+      err.hidden = true;
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+      setTimeout(function () { var f = form.querySelector("input[name=name]"); if (f) f.focus(); }, 30);
+    }
+    function close() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+    document.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("[data-open-contact]")) { e.preventDefault(); open(); }
+    });
+    dlg.querySelector(".ct-x").addEventListener("click", close);
+    dlg.addEventListener("click", function (e) {
+      if (e.target === dlg || (e.target.closest && e.target.closest("[data-close]"))) close();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && dlg.open) close(); });
+    form.addEventListener("input", function () { err.hidden = true; });
+    function fail(msg) { err.textContent = msg; err.hidden = false; }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      err.hidden = true;
+      var fd = new FormData(form);
+      var name = String(fd.get("name") || "").trim(), email = String(fd.get("email") || "").trim(), msg = String(fd.get("message") || "").trim();
+      if (!name || !email || !msg) return fail("Please fill in your name, email and message.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Please enter a valid email address.");
+      if (form.botcheck.checked) return; // bots fill hidden fields
+      if (!key) return fail("This form isn't connected yet. Please reach out on LinkedIn for now.");
+      send.disabled = true; send.textContent = "Sending…";
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: key, subject: C.subject || "New message", from_name: name + " (portfolio)",
+          name: name, email: email, replyto: email, message: msg, botcheck: false,
+        }),
+      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (res.ok && res.j.success !== false) {
+            form.hidden = true; done.hidden = false;
+            dlg.querySelector("#ct-done-h").textContent = "Thanks, " + name.split(" ")[0] + ". Message sent.";
+            done.querySelector("[data-close]").focus();
+          } else {
+            fail((res.j && res.j.message) || "Something went wrong. Please try again in a moment.");
+          }
+        })
+        .catch(function () { fail("Couldn't send right now. Check your connection and try again, or reach out on LinkedIn."); })
+        .then(function () { send.disabled = false; send.textContent = "Send message"; });
+    });
+  })();
 })();
