@@ -30,7 +30,7 @@ window.SITE = {
   },
   links: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/sharma-anshul" },
-    // { label: "GitHub", url: "https://github.com/your-username" },
+    { label: "GitHub", url: "https://github.com/anshulsharmanyu" },
     // { label: "Google Scholar", url: "https://scholar.google.com/citations?user=..." },
   ],
   resumeUrl: "", // e.g. "resume.pdf" after you add the file to this folder
